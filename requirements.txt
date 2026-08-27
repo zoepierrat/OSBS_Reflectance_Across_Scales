@@ -1,0 +1,9 @@
+numpy
+pandas
+matplotlib
+requests
+openpyxl
+h5py
+neonutilities
+tifffile
+imagecodecs
