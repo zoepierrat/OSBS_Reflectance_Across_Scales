@@ -27,13 +27,9 @@ def _load_dotenv(path):
 
 HERE = Path(__file__).resolve().parent
 
-# data/ and output/ live inside this project folder by default. (They used
-# to default to ~/osbs_local, outside iCloud Drive, because this project
-# folder used to live inside iCloud sync and large files here -- the venv,
-# then a 580 MB NEON tile -- repeatedly got stalled/evicted by the sync
-# daemon, breaking scripts mid-run. The project has since moved out of
-# iCloud Drive, so data/ and output/ moved back in with it.) Override with
-# OSBS_DATA_ROOT if you'd rather point elsewhere.
+# data/ and output/ live inside this project folder by default. Set the
+# OSBS_DATA_ROOT environment variable to keep them somewhere else (e.g. a
+# disk with room for the ~580 MB NEON AOP tile).
 DATA_ROOT = Path(os.environ.get("OSBS_DATA_ROOT", str(HERE)))
 DATA_DIR = DATA_ROOT / "data"
 PROCESSED_DIR = DATA_DIR / "processed"
@@ -51,12 +47,11 @@ DATE_START, DATE_END = "2021-08-21", "2021-09-09"
 AOP_BUFFER_M = 50
 NDVI_THRESHOLD = 0.8
 
-# Point this at the real 50-needle top-of-canopy dataset for this campaign
-# (the one referenced as "Fig. 1") if you have it locally. Expected format:
-# one row per needle sample, columns = wavelength (nm) as numeric headers.
-# If left as None, fetch_tower_needle.py falls back to the Zenodo per-tree
-# needle spectra, which does NOT have a campaign inside the Aug 21-Sep 9
-# window (see warning printed at runtime) and is not 50 individual needles.
+# Optional: path to an alternative needle-spectra CSV (one row per sample,
+# columns = wavelength in nm as numeric headers). Left as None, which is what
+# the published figure uses: fetch_tower_needle.py takes the per-tree needle
+# spectra from the Magney (2025) Zenodo record, from the sampling campaign
+# nearest the DATE_START..DATE_END window (2021-10-09 to 2021-10-12).
 NEEDLE_OVERRIDE_CSV = None
 
 ZENODO_BASE = "https://zenodo.org/api/records/15694019/files"

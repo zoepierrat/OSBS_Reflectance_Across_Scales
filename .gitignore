@@ -1,4 +1,25 @@
+# Credentials
 .env
+
+# Python / environment
 .venv/
-data/
-output/
+__pycache__/
+*.pyc
+
+# OS / editor / tooling
+.DS_Store
+.claude/
+
+# Manuscript draft (cite the published article instead)
+*.docx
+
+# Raw downloads: large and/or re-fetchable from the original archives
+# (NEON AOP tile, AppEEARS extracts and chips, Magney 2025 Zenodo files).
+# data/processed/ and data/chips/ ARE tracked so build_figure.py runs offline.
+data/aop/
+data/appeears/
+data/appeears_chips/
+data/daily_reflectance_filtered.csv
+data/DFwithPigmentsAndNeedlesOSBS_n.xlsx
+data/needle.png
+data/tower.JPG

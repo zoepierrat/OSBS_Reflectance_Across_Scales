@@ -1,9 +1,10 @@
-numpy
-pandas
-matplotlib
-requests
-openpyxl
-h5py
-neonutilities
-tifffile
-imagecodecs
+# Versions used to produce the published figure (Python 3.14).
+numpy==2.5.5
+pandas==3.1.2
+matplotlib==3.11.2
+requests==2.34.2
+openpyxl==3.1.5
+h5py==3.16.0
+neonutilities==2.0.2
+tifffile==2026.12.12
+imagecodecs==2026.11.11

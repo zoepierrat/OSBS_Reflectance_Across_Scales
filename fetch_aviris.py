@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Fetch NEON AOP (AVIRIS-NG) airborne reflectance, mask to NDVI>0.5 pixels
-within a 50 m buffer of the OSBS tower, and cache the mean+SE spectrum.
+Fetch NEON AOP (AVIRIS-NG) airborne reflectance, mask to NDVI > NDVI_THRESHOLD
+pixels (osbs_common.py) within a 50 m buffer of the OSBS tower, and cache the mean+SE spectrum.
 
 Requires a free NEON API token (create one at https://data.neonscience.org/
 -> account -> "Get API Token") set as NEON_API_TOKEN in .env or the
@@ -102,7 +102,7 @@ def load_aviris_ndvi_spectra():
             all_spectra.append(px_spectra)
 
     if not all_spectra:
-        print("[aviris] WARNING: no vegetation (NDVI>0.5) pixels found in buffer; skipping.")
+        print(f"[aviris] WARNING: no vegetation (NDVI>{NDVI_THRESHOLD}) pixels found in buffer; skipping.")
         return None, {}
 
     stacked = np.concatenate(all_spectra, axis=0)

@@ -150,13 +150,10 @@ def load_needle_spectra():
         nearest = min(df["Sample_Date"].unique(), key=lambda d: abs(pd.Timestamp(d) - window_mid))
         nearest_month = pd.Timestamp(nearest).to_period("M")
         sub = df[df["Sample_Date"].dt.to_period("M") == nearest_month]
-        print(f"[needle] WARNING: the public Zenodo needle dataset has no sampling "
-              f"campaign inside {DATE_START}..{DATE_END} (available campaigns: "
-              f"{[str(c) for c in campaigns]}). Falling back to the nearest "
-              f"campaign, {nearest_month} ({sub['Sample_Date'].min().date()} to "
-              f"{sub['Sample_Date'].max().date()}). Set NEEDLE_OVERRIDE_CSV in "
-              f"osbs_common.py to your own Fig. 1 dataset for the true in-window "
-              f"50-needle samples.")
+        print(f"[needle] no needle sampling campaign inside {DATE_START}..{DATE_END} "
+              f"(available campaigns: {[str(c) for c in campaigns]}); using the "
+              f"nearest campaign, {nearest_month} ({sub['Sample_Date'].min().date()} to "
+              f"{sub['Sample_Date'].max().date()}).")
 
     wl_cols, wl = numeric_wavelength_cols(df)
     vals = sub[wl_cols].to_numpy(dtype=float)
@@ -167,7 +164,7 @@ def load_needle_spectra():
     needle_start, needle_end = sub["Sample_Date"].min(), sub["Sample_Date"].max()
     date_range = f"{needle_start.date()} to {needle_end.date()}"
     print(f"[needle] Zenodo per-tree spectra: n={vals.shape[0]} trees "
-          f"(NOT 50 individual needles -- this dataset stores per-tree means)")
+          f"(the dataset stores per-tree means)")
     return {"wavelength": wl, "mean": mean, "sem": sem}, {"date": date_range}, (needle_start, needle_end)
 
 

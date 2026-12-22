@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the article and the software archive."
+title: "OSBS Reflectance Across Scales: code for Figure 1 of \"Proximal Remote Sensing Networks as Essential Infrastructure for NASA Earth Science\""
+type: software
+authors:
+  - family-names: Pierrat
+    given-names: Zoe Amie
+    affiliation: "University of California, Santa Barbara"
+    email: zpierrat@ucsb.edu
+doi: 10.5281/zenodo.25538241
+repository-code: "https://github.com/zoepierrat/OSBS_Reflectance_Across_Scales"
+license: CC-BY-4.0
+keywords:
+  - remote sensing
+  - hyperspectral reflectance
+  - proximal sensing
+  - NEON
+  - OSBS
+  - EMIT
+  - Landsat
+  - MODIS
+preferred-citation:
+  type: article
+  title: "Proximal Remote Sensing Networks as Essential Infrastructure for NASA Earth Science"
+  journal: "AGU Advances"
+  authors:
+    - {family-names: Pierrat, given-names: Zoe Amie}
+    - {family-names: Huemmrich, given-names: K. Fred}
+    - {family-names: Albert, given-names: Loren P.}
+    - {family-names: Campbell, given-names: Petya}
+    - {family-names: Diehl, given-names: Jen L.}
+    - {family-names: Johnston, given-names: Miriam R.}
+    - {family-names: Koren, given-names: Gerbrand}
+    - {family-names: Magney, given-names: Troy S.}
+    - {family-names: Opgenoorth, given-names: Lars}
+    - {family-names: Ruehr, given-names: Sophie}
+    - {family-names: Seibert, given-names: Paul O.}
+    - {family-names: Smith, given-names: William K.}
+    - {family-names: Runkle, given-names: Benjamin R.K.}
+    - {family-names: Wang, given-names: Ran}
+    - {family-names: Wong, given-names: Christopher Y.S.}
+    - {family-names: Woodgate, given-names: William}
+    - {family-names: Zeng, given-names: Yijian}

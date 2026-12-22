@@ -7,11 +7,12 @@ Pipeline
 --------
 1. Run once (each is independently cached, so re-running any of them is a
    cheap no-op unless you pass --force):
-     python3 fetch_tower_needle.py    # Zenodo, no auth
      python3 fetch_aviris.py          # NEON AOP, needs NEON_API_TOKEN
      python3 fetch_modis_landsat.py   # AppEEARS, needs Earthdata login
      python3 fetch_emit.py            # AppEEARS, needs Earthdata login
+     python3 fetch_tower_needle.py    # Zenodo, no auth (after the three above)
      python3 fetch_image_chips.py     # AppEEARS + cached NEON tile, RGB thumbnails
+   or simply: python3 fetch_all.py
 2. python3 build_figure.py            # fast, rerun freely while tweaking the plot
 
 Thumbnail row: drop your own photos at data/chips/leaf_photo.png and
